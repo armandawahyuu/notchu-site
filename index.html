@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notchu</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Notchu: Dynamic Island dan Dock gaya macOS untuk Windows. Gratis.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE occasion: landing page produk, ceria tapi rapi
+   IDEA halaman ini adalah layar desktop Windows yang sudah memakai Notchu
+   PICTURE desktop mini: wallpaper senja, island hidup di atas, dock kaca di bawah, bisa dicoba
+   COLOUR pink Notchu #ff4f8b memimpin, hitam island, putih; malam: ungu gelap #170d16
+   TYPE Outfit 700 + Inter
+   LAYOUT laptop: judul di atas, desktop mini selebar konten di bawahnya; HP: judul, desktop mini, tombol coba */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#140c13);--ink:light-dark(#151116,#f6eef3);--soft:light-dark(#5f5560,#b8a9b4);--pink:#ff4f8b;--pinkdeep:light-dark(#d81f63,#ff7aa8);--panel:light-dark(#fff3f7,#21131f);--line:light-dark(#f2d6e1,#3a2236);--display:'Outfit','Segoe UI',system-ui,sans-serif;--text:'Inter','Segoe UI',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--text);overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(44px,7vw,84px)}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:20px}
+p{margin:0}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:46ch}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 16px var(--text);padding:14px 22px;border-radius:14px;text-decoration:none;border:0;cursor:pointer}
+.btn.primary{background:var(--pink);color:#fff;box-shadow:0 8px 24px color-mix(in srgb,var(--pink) 35%,transparent)}
+.btn.primary:hover{background:#ff3a7c}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,.chip:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:18px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1280px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font:700 22px var(--display);text-decoration:none}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(#ff7aad,#ff3f7f);display:grid;place-items:center}
+.logo i{width:24px;height:12px;border-radius:6px;background:#0b0b0f;display:flex;justify-content:center;align-items:center;gap:4px}
+.logo i::before,.logo i::after{content:"";width:3px;height:6px;border-radius:2px;background:#fff}
+.links{display:flex;gap:22px;align-items:center;font-weight:500}
+.links a{text-decoration:none;color:var(--soft)}
+.links a:hover{color:var(--ink)}
+@media(max-width:720px){.links a:not(.btn){display:none}}
+.hero{display:grid;gap:28px;padding-top:clamp(12px,3vw,36px)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
+.hero-cta{display:grid;gap:14px;justify-items:start}
+.meta{display:flex;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--soft)}
+.meta span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+@media(max-width:820px){.hero-top{grid-template-columns:1fr}}
+/* Desktop mini */
+.desk{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/8.4;min-height:340px;background:#2a1530;box-shadow:0 30px 80px -30px rgba(80,10,40,.55);isolation:isolate}
+.desk svg.wall{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.island{position:absolute;top:0;left:50%;transform:translateX(-50%);background:#000;color:#fff;border-radius:0 0 18px 18px;width:180px;height:34px;transition:width .5s cubic-bezier(.3,1.35,.5,1),height .5s cubic-bezier(.3,1.35,.5,1),border-radius .5s;overflow:hidden;cursor:pointer}
+.island .v{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s;padding:0 16px}
+.island .v.on{opacity:1;transition-delay:.18s}
+.eyes{display:flex;gap:13px}.eyes b{width:7px;height:11px;border-radius:4px;background:#fff;transition:transform .12s}
+.eyes.blink b{transform:scaleY(.12)}
+.art{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#ffb36b,#ff4f8b 60%,#7a3cff)}
+.bars{display:flex;gap:2px;align-items:center;height:14px}.bars i{width:3px;height:100%;border-radius:2px;background:var(--pink);animation:eq .5s ease-in-out infinite alternate}
+.bars i:nth-child(2){animation-delay:.12s}.bars i:nth-child(3){animation-delay:.24s}.bars i:nth-child(4){animation-delay:.06s}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+.full{display:grid!important;grid-template-columns:auto 1fr auto;gap:12px;align-content:center;justify-content:stretch!important;padding:14px 20px!important}
+.full .big{width:52px;height:52px;border-radius:11px;background:linear-gradient(135deg,#ffb36b,#ff4f8b 60%,#7a3cff)}
+.full small{display:block;font-size:10px;color:#8e8e93;font-weight:600}
+.full strong{display:block;font-size:15px}.full em{font-style:normal;color:#8e8e93;font-size:13px}
+.prog{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:11px;color:#8e8e93}
+.prog div{flex:1;height:4px;border-radius:2px;background:#3a3a3c}.prog div i{display:block;height:100%;width:34%;background:#fff;border-radius:2px}
+.notif{display:flex;gap:12px;align-items:center;justify-content:flex-start!important}
+.notif .ic{width:38px;height:38px;border-radius:10px;background:#25d366;display:grid;place-items:center;flex:none}
+.notif .ic::after{content:"";width:16px;height:13px;border-radius:7px 7px 7px 2px;background:#fff}
+.notif small{display:block;font-size:10px;color:#8e8e93;font-weight:600}.notif strong{display:block;font-size:14px}.notif span{font-size:12.5px;color:#c7c7cc}
+.row{justify-content:space-between!important;font-weight:600;font-size:13.5px}
+.batt{display:flex;align-items:center;gap:8px;color:#30d158}
+.batt i{width:26px;height:13px;border:1.5px solid rgba(255,255,255,.5);border-radius:4px;position:relative}
+.batt i::after{content:"";position:absolute;left:2px;top:2px;bottom:2px;width:60%;background:#30d158;border-radius:2px}
+.vol{display:flex;align-items:center;gap:12px;width:100%}.vol div{flex:1;height:6px;border-radius:3px;background:#3a3a3c}.vol div i{display:block;width:62%;height:100%;background:#fff;border-radius:3px}
+.dot{position:absolute;top:13px;width:8px;height:8px;border-radius:50%;background:#30d158;box-shadow:0 0 8px #30d158;opacity:0;transition:opacity .3s,left .5s cubic-bezier(.3,1.35,.5,1)}
+.dock{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;align-items:flex-end;gap:6px;padding:7px 10px 9px;border-radius:20px;background:rgba(30,18,32,.35);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.app{width:44px;height:44px;border-radius:11px;position:relative;transition:width .12s,height .12s;flex:none;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.app::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(rgba(255,255,255,.28),transparent 55%)}
+.sep{width:1px;align-self:stretch;margin:6px 3px;background:rgba(255,255,255,.35)}
+.tray{color:#fff;font:600 12px var(--text);display:flex;gap:10px;align-items:center;padding:0 8px;height:44px;border-radius:12px;background:rgba(0,0,0,.35);white-space:nowrap}
+.tray b{font:600 13px var(--text)}
+@media(max-width:600px){.app{width:30px;height:30px;border-radius:8px}.dock{gap:4px;padding:5px 7px 7px}.tray{height:30px;font-size:10px}.app.hide-sm,.sep.hide-sm{display:none}.desk{aspect-ratio:auto;height:360px}}
+.try{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.try p{font-size:14px;color:var(--soft);margin-right:4px}
+.chip{font:600 14px var(--text);padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* Fitur */
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;gap:10px;align-content:start}
+.card p{color:var(--soft);font-size:15.5px}
+.glyph{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:#fff}
+.glyph svg{width:24px;height:24px}
+@media(max-width:900px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.feat{grid-template-columns:1fr}}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:center}
+@media(max-width:820px){.split{grid-template-columns:1fr}}
+.chars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pill{background:#000;border-radius:0 0 16px 16px;height:46px;display:grid;place-items:center;position:relative;overflow:hidden}
+.charcard{display:grid;gap:8px;text-align:center;font-weight:600;font-size:14px}
+.cat{display:flex;gap:16px;align-items:center;color:#fff;font-size:11px}.cat b{width:9px;height:9px;border-radius:50%;background:#fff}
+.ghost{width:18px;height:21px;background:#f4f4ff;border-radius:9px 9px 2px 2px;clip-path:polygon(0 0,100% 0,100% 82%,84% 100%,67% 84%,50% 100%,33% 84%,16% 100%,0 82%);animation:fl 2s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translateY(-3px)}}
+.chick{width:18px;height:17px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3a6,#ffcc33 70%);animation:hop 1.2s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-4px)}}
+.blob{width:20px;height:18px;border-radius:50% 50% 46% 46%;background:radial-gradient(circle at 35% 30%,#d9cbff,#9b84f5 70%);position:absolute;bottom:4px;right:12%}
+.led{display:flex;gap:12px}.led b{width:11px;height:9px;border-radius:3px;background:#7ff8ff;box-shadow:0 0 8px #22d3ee}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:18px;margin-top:30px}
+.num{border-top:3px solid var(--pink);padding-top:12px}
+.num strong{display:block;font:700 clamp(36px,4vw,50px) var(--display);letter-spacing:-.02em;white-space:nowrap}
+.num span{color:var(--soft);font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.steps .card strong{font:700 30px var(--display);color:var(--pinkdeep)}
+.dl{background:var(--pink);color:#fff;border-radius:28px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.dl p{opacity:.92}.dl .btn{background:#fff;color:#c2185b}
+@media(max-width:720px){.dl{grid-template-columns:1fr}}
+.faq{display:grid;gap:10px;margin-top:26px;max-width:860px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 20px}
+summary{font-weight:600;cursor:pointer}
+details p{color:var(--soft);margin-top:10px}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="#atas"><span class="logo"><i></i></span>Notchu</a>
+  <div class="links">
+    <a href="#fitur">Fitur</a><a href="#karakter">Karakter</a><a href="#pasang">Cara pasang</a><a href="#faq">FAQ</a>
+    <a class="btn primary" href="#unduh" style="padding:10px 16px">Unduh</a>
+  </div>
+</nav>
+
+<main id="atas">
+<section class="band hero" style="padding-top:8px">
+  <div class="wrap hero-top">
+    <div style="display:grid;gap:18px">
+      <h1>Pulau kecil di atas layar Windows-mu.</h1>
+      <p class="lead">Notchu memberi Windows sebuah Dynamic Island dan Dock gaya macOS. Lagu, notifikasi, baterai, dan volume tampil rapi di atas; app favoritmu menunggu di dock kaca di bawah.</p>
+    </div>
+    <div class="hero-cta">
+      <a class="btn primary" href="#unduh"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7 1h2v8l3-3 1.4 1.4L8 12.8 2.6 7.4 4 6l3 3z"/><path d="M2 13h12v2H2z"/></svg>Unduh untuk Windows</a>
+      <div class="meta"><span>Gratis</span><span>Windows 10 &amp; 11</span><span>Versi 1.0.0</span><span>58 MB</span></div>
+    </div>
+  </div>
+
+  <div class="wrap" style="display:grid;gap:14px;width:100%">
+    <div class="desk" id="desk" aria-label="Contoh layar Windows dengan Notchu">
+      <svg class="wall" viewBox="0 0 1600 840" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b1a4a"/><stop offset=".55" stop-color="#c2366e"/><stop offset="1" stop-color="#ffab73"/></linearGradient>
+          <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#ff9a6b"/></radialGradient>
+        </defs>
+        <rect width="1600" height="840" fill="url(#sky)"/>
+        <circle cx="1080" cy="520" r="150" fill="url(#sun)" opacity=".95"/>
+        <path d="M0 560 C220 470 380 520 560 470 C760 410 900 520 1100 480 C1300 440 1450 500 1600 460 V840 H0Z" fill="#8a2a63"/>
+        <path d="M0 640 C260 580 420 640 640 600 C880 560 1060 650 1300 610 C1440 590 1530 610 1600 600 V840 H0Z" fill="#5c1d4f"/>
+        <path d="M0 730 C300 690 520 740 800 710 C1080 680 1300 740 1600 700 V840 H0Z" fill="#2e1131"/>
+      </svg>
+
+      <div class="island" id="island" tabindex="0" aria-label="Island, arahkan kursor untuk membuka">
+        <div class="v on" data-v="idle"><div class="eyes" id="eyes"><b></b><b></b></div></div>
+        <div class="v" data-v="music" style="justify-content:space-between"><span class="art"></span><span class="bars"><i></i><i></i><i></i><i></i></span></div>
+        <div class="v full" data-v="open">
+          <span class="big"></span>
+          <span><small>SPOTIFY</small><strong>Senja di Kota</strong><em>Nada Pagi</em></span>
+          <span class="bars" style="align-self:start"><i></i><i></i><i></i><i></i></span>
+          <div class="prog">1:12<div><i></i></div>-2:31</div>
+        </div>
+        <div class="v notif" data-v="notif"><span class="ic"></span><span><small>WHATSAPP</small><strong>Rani</strong><span>Jadi ketemu jam 7 kan?</span></span></div>
+        <div class="v row" data-v="battery"><span style="color:#30d158">Mengisi daya</span><span class="batt">60% <i></i></span></div>
+        <div class="v" data-v="volume"><div class="vol"><svg width="18" height="16" viewBox="0 0 16 16" fill="#fff" aria-hidden="true"><path d="M0 5h3.5L8 1v14l-4.5-4H0z"/></svg><div><i></i></div><b style="font-size:13px">62</b></div></div>
+        <div class="v" data-v="camera"><span style="display:flex;gap:10px;align-items:center;font-weight:600;font-size:13.5px"><span style="width:22px;height:22px;border-radius:50%;background:#30d158"></span>Zoom pakai kamera</span></div>
+      </div>
+      <span class="dot" id="dot"></span>
+
+      <div class="dock" id="dock" aria-label="Dock">
+        <span class="app" style="background:linear-gradient(#fff,#e4eaf2)"></span>
+        <span class="app" style="background:linear-gradient(#ffd66b,#f3a712)"></span>
+        <span class="app" style="background:linear-gradient(#6ec6ff,#1e7be8)"></span>
+        <span class="app" style="background:linear-gradient(#5ff08b,#1fb35a)"></span>
+        <span class="app" style="background:linear-gradient(#ff8aa8,#ff3f7f)"></span>
+        <span class="app hide-sm" style="background:linear-gradient(#c59bff,#7a3cff)"></span>
+        <span class="app hide-sm" style="background:linear-gradient(#4a4a52,#1c1c22)"></span>
+        <span class="sep hide-sm"></span>
+        <span class="app hide-sm" style="background:linear-gradient(#e8eef5,#b9c5d3)"></span>
+        <span class="tray"><span>100%</span><b>19:07</b></span>
+      </div>
+    </div>
+    <div class="try" role="group" aria-label="Coba tampilan island">
+      <p>Coba island-nya:</p>
+      <button class="chip" type="button" id="t-idle" data-s="idle" aria-pressed="true">Diam</button>
+      <button class="chip" type="button" id="t-music" data-s="music" aria-pressed="false">Musik</button>
+      <button class="chip" type="button" id="t-open" data-s="open" aria-pressed="false">Dibuka</button>
+      <button class="chip" type="button" id="t-notif" data-s="notif" aria-pressed="false">Notifikasi</button>
+      <button class="chip" type="button" id="t-battery" data-s="battery" aria-pressed="false">Baterai</button>
+      <button class="chip" type="button" id="t-volume" data-s="volume" aria-pressed="false">Volume</button>
+      <button class="chip" type="button" id="t-camera" data-s="camera" aria-pressed="false">Kamera</button>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="fitur" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Semua yang penting, di satu pulau.</h2>
+    <p class="lead" style="margin-top:12px">Island muncul saat ada yang perlu kamu lihat, lalu kembali mungil. Dock menggantikan taskbar dengan kaca bening yang ikut mode terang atau gelap Windows.</p>
+    <div class="feat" id="featGrid"></div>
+  </div>
+</section>
+
+<section class="band" id="karakter">
+  <div class="wrap split">
+    <div style="display:grid;gap:14px">
+      <h2>Ada teman kecil saat layar sepi.</h2>
+      <p class="lead">Waktu tidak ada lagu atau notifikasi, island ditemani karakter pilihanmu. Ia melirik ke arah kursor, kaget waktu kamu mendekat, dan tertidur kalau laptop lama tidak disentuh.</p>
+    </div>
+    <div class="chars">
+      <div class="charcard"><div class="pill"><div class="eyes blinker"><b></b><b></b></div></div>Mata Bulat</div>
+      <div class="charcard"><div class="pill"><div class="cat"><b></b>ω<b></b></div></div>Kucing Kecil</div>
+      <div class="charcard"><div class="pill"><span class="blob"></span></div>Si Ngintip</div>
+      <div class="charcard"><div class="pill"><span class="ghost"></span></div>Hantu Mungil</div>
+      <div class="charcard"><div class="pill"><span class="chick"></span></div>Anak Ayam</div>
+      <div class="charcard"><div class="pill"><div class="led"><b></b><b></b></div></div>Robot Bit</div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Ringan, sampai kamu lupa ia ada.</h2>
+    <div class="nums">
+      <div class="num"><strong>±50 MB</strong><span>memori saat berjalan</span></div>
+      <div class="num"><strong>~0%</strong><span>CPU saat diam</span></div>
+      <div class="num"><strong>58 MB</strong><span>file setup, .NET sudah termasuk</span></div>
+      <div class="num"><strong>6</strong><span>karakter idle untuk dipilih</span></div>
+    </div>
+    <p style="color:var(--soft);font-size:14px;margin-top:18px">Diukur di laptop Windows 11 saat island diam. Angka bisa berbeda di tiap komputer.</p>
+  </div>
+</section>
+
+<section class="band" id="pasang">
+  <div class="wrap">
+    <h2>Pasang dalam semenit.</h2>
+    <div class="steps">
+      <div class="card"><strong>1</strong><h3>Unduh NotchuSetup.exe</h3><p>Satu file, tanpa akun, tanpa hak admin.</p></div>
+      <div class="card"><strong>2</strong><h3>Lewati peringatan Windows</h3><p>Kalau muncul "Windows protected your PC", klik More info lalu Run anyway. Peringatan ini muncul karena Notchu belum punya sertifikat tanda tangan berbayar.</p></div>
+      <div class="card"><strong>3</strong><h3>Selesai</h3><p>Notchu langsung muncul di atas layar. Untuk membaca notifikasi WhatsApp dan app lain, nyalakan Developer Mode di Settings Windows.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="unduh" style="padding-top:0">
+  <div class="wrap dl">
+    <div style="display:grid;gap:10px">
+      <h2>Siap mencoba Notchu?</h2>
+      <p>Gratis untuk Windows 10 dan 11, 64-bit. File: NotchuSetup.exe, 58 MB.</p>
+    </div>
+    <a class="btn" href="https://github.com/armandawahyuu/notchu-site/releases/latest/download/NotchuSetup.exe" id="dlBtn"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7 1h2v8l3-3 1.4 1.4L8 12.8 2.6 7.4 4 6l3 3z"/><path d="M2 13h12v2H2z"/></svg>Unduh NotchuSetup.exe</a>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2>Pertanyaan yang sering muncul</h2>
+    <div class="faq">
+      <details><summary>Apakah Notchu gratis?</summary><p>Ya, semua fitur gratis dan tidak perlu akun.</p></details>
+      <details><summary>Lagu dari app apa saja yang terbaca?</summary><p>Semua yang muncul di kontrol media Windows: Spotify, YouTube dan YouTube Music di browser, Apple Music, dan lainnya.</p></details>
+      <details><summary>Bagaimana kalau aku ingin taskbar Windows kembali?</summary><p>Buka Pengaturan Notchu, lalu pilih "Island saja" di halaman Umum atau matikan "Sembunyikan taskbar Windows" di halaman Dock. Taskbar juga kembali otomatis saat Notchu ditutup atau dihapus.</p></details>
+      <details><summary>Bagaimana membuka Pengaturan?</summary><p>Klik kanan island, atau cari "Notchu" di Start lalu buka lagi saat Notchu sudah berjalan.</p></details>
+      <details><summary>Apakah isi pesanku disimpan?</summary><p>Tidak. Notifikasi hanya ditampilkan di layarmu. Kamu juga bisa menyembunyikan isi pesan agar hanya nama pengirim yang tampil.</p></details>
+      <details><summary>Bagaimana cara menghapusnya?</summary><p>Buka Settings Windows, Apps, cari Notchu, lalu Uninstall.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap"><span>Notchu 1.0.0 · Dynamic Island dan Dock untuk Windows</span><span>Dibuat di Indonesia</span></div>
+</footer>
+
+<script>
+{
+  const FEATURES = [
+    ['Musik dari app apa pun', 'Judul, artis, sampul, dan kontrol putar dari Spotify, YouTube, dan lainnya.', '#ff4f8b', 'M6 3l9-2v10a2.5 2.5 0 1 1-2-2.4V4.6l-5 1.1V13a2.5 2.5 0 1 1-2-2.4z'],
+    ['Notifikasi', 'Pesan WhatsApp dan app lain tampil di island. Bisa pilih app mana saja yang boleh muncul.', '#30b45e', 'M8 1.5c2.6 0 4 1.9 4 4.5V9l1.5 2h-11L4 9V6c0-2.6 1.4-4.5 4-4.5zM6.3 12h3.4a1.7 1.7 0 0 1-3.4 0z'],
+    ['Dock gaya macOS', 'Kaca bening, ikon seragam, membesar saat disorot, dan bisa menggantikan taskbar.', '#5e5ce6', 'M1 10h14a1 1 0 0 1 0 3H1a1 1 0 0 1 0-3zM2.5 4.5h3v4h-3zM6.5 4.5h3v4h-3zM10.5 4.5h3v4h-3z'],
+    ['Baterai, volume, kecerahan', 'Tampil sebentar di island saat berubah, termasuk peringatan baterai lemah.', '#ff9f0a', 'M1 4.5h11.5a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H1a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1zM2 6v4h7V6zM14.2 6.5h1v3h-1z'],
+    ['Indikator kamera dan mikrofon', 'Titik hijau atau oranye saat ada app yang memakai kamera atau mikrofon, lengkap dengan namanya.', '#0a84ff', 'M1 4.5A1.5 1.5 0 0 1 2.5 3h7A1.5 1.5 0 0 1 11 4.5v7A1.5 1.5 0 0 1 9.5 13h-7A1.5 1.5 0 0 1 1 11.5zM12 6.5l3-2v7l-3-2z'],
+    ['Tahu diri saat fullscreen', 'Island dan dock menyingkir saat kamu main game atau menonton layar penuh.', '#8e8e93', 'M1 1h5v2H3v3H1zM10 1h5v5h-2V3h-3zM1 10h2v3h3v2H1zM13 10h2v5h-5v-2h3z'],
+  ];
+  document.getElementById('featGrid').innerHTML = FEATURES.map(([t, d, c, p]) =>
+    `<article class="card"><span class="glyph" style="background:${c}"><svg viewBox="0 0 16 16" fill="#fff" aria-hidden="true"><path d="${p}"/></svg></span><h3>${t}</h3><p>${d}</p></article>`).join('');
+
+  // ---------- Island ----------
+  const island = document.getElementById('island');
+  const dot = document.getElementById('dot');
+  const SIZES = { idle: [180, 34, 17], music: [300, 38, 19], open: [430, 128, 30], notif: [380, 70, 26], battery: [330, 42, 21], volume: [320, 42, 21], camera: [320, 42, 21] };
+  let state = 'idle';
+  let hover = false;
+  const show = name => {
+    const view = hover && (state === 'idle' || state === 'music') ? 'open' : state;
+    const [w, h, r] = SIZES[view];
+    island.style.width = w + 'px';
+    island.style.height = h + 'px';
+    island.style.borderRadius = `0 0 ${r}px ${r}px`;
+    island.querySelectorAll('.v').forEach(v => v.classList.toggle('on', v.dataset.v === view));
+    const cam = state === 'camera';
+    dot.style.opacity = cam ? 1 : 0;
+    dot.style.left = `calc(50% + ${w / 2 + 10}px)`;
+  };
+  const chips = [...document.querySelectorAll('.chip')];
+  chips.forEach(c => c.addEventListener('click', () => {
+    state = c.dataset.s === 'open' ? 'music' : c.dataset.s;
+    hover = c.dataset.s === 'open';
+    chips.forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+    show();
+  }));
+  island.addEventListener('mouseenter', () => { hover = true; show(); });
+  island.addEventListener('mouseleave', () => { hover = false; show(); });
+  island.addEventListener('focus', () => { hover = true; show(); });
+  island.addEventListener('blur', () => { hover = false; show(); });
+  show();
+
+  // Mata berkedip dan melirik.
+  const eyes = [document.getElementById('eyes'), ...document.querySelectorAll('.blinker')];
+  const blink = () => {
+    eyes.forEach(e => e.classList.add('blink'));
+    setTimeout(() => eyes.forEach(e => e.classList.remove('blink')), 130);
+    setTimeout(blink, 2200 + Math.random() * 2800);
+  };
+  setTimeout(blink, 1500);
+  const look = () => {
+    const x = (Math.random() * 2 - 1) * 5;
+    eyes[0].style.transform = `translateX(${x.toFixed(1)}px)`;
+    setTimeout(look, 1400 + Math.random() * 2000);
+  };
+  look();
+
+  // ---------- Dock: ikon membesar saat disorot ----------
+  const dock = document.getElementById('dock');
+  const apps = [...dock.querySelectorAll('.app')];
+  const base = () => apps[0].getBoundingClientRect().width > 36 ? 44 : 30;
+  dock.addEventListener('mousemove', e => {
+    const b = base();
+    apps.forEach(a => {
+      const r = a.getBoundingClientRect();
+      const d = Math.abs(e.clientX - (r.left + r.width / 2));
+      const f = d < b * 2.6 ? (Math.cos(Math.PI * d / (b * 2.6)) + 1) / 2 : 0;
+      const s = b * (1 + 0.45 * f);
+      a.style.width = a.style.height = s + 'px';
+    });
+  });
+  dock.addEventListener('mouseleave', () => apps.forEach(a => { a.style.width = a.style.height = ''; }));
+}
+</script>
+</body>
+</html>
